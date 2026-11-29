@@ -228,8 +228,11 @@ function orblyGlyph(cv){
   }
   requestAnimationFrame(frame);
 }
+// Opening the site once with ?notrack (or ?track to undo) marks this browser as Artem's own, and it is no longer logged.
+try{if(/[?&]notrack\b/.test(location.search))localStorage.setItem('notrack','1');if(/[?&]track\b/.test(location.search))localStorage.removeItem('notrack');}catch(e){}
+const mine=()=>{try{return localStorage.getItem('notrack')==='1';}catch(e){return false;}};
 let lastT='';function track(p){ // one line in the visit log per section opened (see privacy.html)
-  if(p===lastT||location.hostname.indexOf('lensky.com.au')<0)return;const first=!lastT;lastT=p;new Image().src=DATA.log+'?p='+encodeURIComponent('#'+p)+(first?'&r='+encodeURIComponent(document.referrer):'');}
+  if(mine()||p===lastT||location.hostname.indexOf('lensky.com.au')<0)return;const first=!lastT;lastT=p;new Image().src=DATA.log+'?p='+encodeURIComponent('#'+p)+(first?'&r='+encodeURIComponent(document.referrer):'');}
 function show(){
   const n=N[sel];let h='';panel.style.setProperty('--c','var(--'+cat[sel]+')');
   if(sel==='me'){
