@@ -231,8 +231,15 @@ function orblyGlyph(cv){
 // Opening the site once with ?notrack (or ?track to undo) marks this browser as Artem's own, and it is no longer logged.
 try{if(/[?&]notrack\b/.test(location.search))localStorage.setItem('notrack','1');if(/[?&]track\b/.test(location.search))localStorage.removeItem('notrack');}catch(e){}
 const mine=()=>{try{return localStorage.getItem('notrack')==='1';}catch(e){return false;}};
-let lastT='';function track(p){ // one line in the visit log per section opened (see privacy.html)
-  if(mine()||p===lastT||location.hostname.indexOf('lensky.com.au')<0)return;const first=!lastT;lastT=p;new Image().src=DATA.log+'?p='+encodeURIComponent('#'+p)+(first?'&r='+encodeURIComponent(document.referrer):'');}
+const UTM=()=>{let o='';try{const q=new URLSearchParams(location.search);for(const [k,a] of [['utm_source','s'],['utm_medium','m'],['utm_campaign','c']]){const v=q.get(k);if(v)o+='&'+a+'='+encodeURIComponent(v.slice(0,60));}}catch(e){}return o;};
+let lastT='',sent=0;
+// One line in the visit log (see privacy.html). p: '#id' a section, '@path' a post opened, '>url' a link followed.
+function beacon(p,leaving){if(mine()||location.hostname.indexOf('lensky.com.au')<0)return;
+  const u=DATA.log+'?p='+encodeURIComponent(p)+(sent++?'':'&r='+encodeURIComponent(document.referrer)+UTM());
+  if(leaving&&navigator.sendBeacon)navigator.sendBeacon(u);else new Image().src=u;}
+function track(p){if(p===lastT)return;lastT=p;beacon('#'+p);}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(/^https?:|^mailto:|[.]pdf$|^files\//.test(h))beacon('>'+h.replace(/^mailto:.*/,'mailto').slice(0,200),true);},true);
 function show(){
   const n=N[sel];let h='';panel.style.setProperty('--c','var(--'+cat[sel]+')');
   if(sel==='me'){
@@ -259,7 +266,7 @@ function show(){
   track(sel);
 }
 function openPost(s,i){
-  const n=DATA[s][i];let h='<button type="button" class="x" aria-label="Close">×</button><div class="dt">'+esc(n.date)+'</div><h2>'+esc(n.t)+'</h2>';
+  const n=DATA[s][i];beacon('@'+(n.url||s+'/'+n.t));let h='<button type="button" class="x" aria-label="Close">×</button><div class="dt">'+esc(n.date)+'</div><h2>'+esc(n.t)+'</h2>';
   if(n.img) h+='<img src="'+esc(n.img)+'" alt="">';
   h+=(n.body||[n.s]).map(p=>'<p>'+rich(p)+'</p>').join('');
   if(n.links&&n.links.length) h+='<p class="lk">'+n.links.map(l=>'<a target="_blank" rel="noopener" href="'+esc(l[1])+'">'+esc(l[0])+' ↗</a>').join('')+'</p>';
