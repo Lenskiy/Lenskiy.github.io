@@ -100,6 +100,10 @@ g.n,line{transition:opacity .25s,filter .25s}
 #ov .tags{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
 #ov .tags button{font-family:var(--mono);font-size:.74rem;border:1px solid var(--line);background:none;color:var(--mute);padding:3px 9px;cursor:pointer}
 #ov .tags button:hover{border-color:var(--c);color:var(--c)}
+#ov .box.wide{max-width:1040px}
+#ov .vid{aspect-ratio:16/9;background:#000}#ov .vid iframe{width:100%;height:100%;border:0;display:block}
+#ov iframe.pdf{width:100%;height:74vh;border:1px solid var(--line);background:#fff;display:block}
+#ov .bk{font:inherit;font-size:.82rem;color:var(--mute);background:none;border:0;padding:0;margin:0 0 6px;cursor:pointer}#ov .bk:hover{color:var(--ink)}
 #ov .x{position:absolute;right:12px;top:8px;font-size:1.5rem;line-height:1;background:none;border:0;color:var(--mute);cursor:pointer}
 @media (max-width:760px){html,body{height:auto}body{overflow:auto}.wrap{display:block;height:auto}.stage{display:none}#outline{display:block}#panel{display:block;border-right:0;border-bottom:1px solid var(--line);overflow:visible;padding:14px 16px 16px}#panel h2{font-size:1.25rem}#panel .foot{margin-top:14px}}
 
@@ -277,7 +281,7 @@ function show(){
   track(sel);
 }
 function openPost(s,i){
-  const n=DATA[s][i];beacon('@'+(n.url||s+'/'+n.t));let h='<button type="button" class="x" aria-label="Close">×</button><div class="dt">'+esc(n.date)+'</div><h2>'+esc(n.t)+'</h2>';
+  const n=DATA[s][i];beacon('@'+(n.url||s+'/'+n.t));curPost=[s,i];ov.querySelector('.box').className='box';let h='<button type="button" class="x" aria-label="Close">×</button><div class="dt">'+esc(n.date)+'</div><h2>'+esc(n.t)+'</h2>';
   if(n.img) h+='<img src="'+esc(n.img)+'" alt="">';
   h+=(n.body||[n.s]).map(p=>'<p>'+rich(p)+'</p>').join('');
   if(n.links&&n.links.length) h+='<p class="lk">'+n.links.map(l=>'<a target="_blank" rel="noopener" href="'+esc(l[1])+'">'+esc(l[0])+' ↗</a>').join('')+'</p>';
@@ -286,7 +290,26 @@ function openPost(s,i){
   const box=ov.querySelector('.box');box.style.setProperty('--c','var(--'+s+')');box.innerHTML=h;ov.hidden=false;
   ov.querySelector('.x').onclick=closePost;ov.querySelectorAll('button[data-go]').forEach(b=>b.onclick=()=>{closePost();go(b.dataset.go);});
 }
-function closePost(){ov.hidden=true;}
+function closePost(){ov.hidden=true;curPost=null;const b=ov.querySelector('.box');b.innerHTML='';b.className='box';}
+// The same window also plays YouTube videos and shows PDFs kept on this site, in place of leaving the page.
+let curPost=null;
+function media(h){const y=h.match(/(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/)([\w-]{11})/);if(y)return {k:'yt',id:y[1]};
+  if(/[.]pdf$/i.test(h)&&/^(?:https?:\/\/(?:www\.)?lensky\.com\.au\/)?files\//.test(h)&&!mq.matches)return {k:'pdf',src:h.replace(/^https?:\/\/(?:www\.)?lensky\.com\.au\//,'')};
+  return null;}
+function openViewer(m,title,href){
+  const back=(!ov.hidden&&curPost)?curPost:null,box=ov.querySelector('.box');
+  box.className='box wide';
+  box.innerHTML='<button type="button" class="x" aria-label="Close">×</button>'+(back?'<button type="button" class="bk">← Back to the post</button>':'')+'<h2>'+esc(title)+'</h2>'
+    +(m.k==='yt'?'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+m.id+'?rel=0" title="'+esc(title)+'" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+               :'<iframe class="pdf" src="'+esc(m.src)+'#view=FitH" title="'+esc(title)+'"></iframe>')
+    +'<p class="lk"><a target="_blank" rel="noopener" data-direct href="'+esc(href)+'">Open in a new tab ↗</a></p>';
+  ov.hidden=false;ov.querySelector('.x').onclick=closePost;
+  if(back)ov.querySelector('.bk').onclick=()=>openPost(back[0],back[1]);
+}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('data-direct')||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const h=a.getAttribute('href'),m=media(h);if(!m)return;e.preventDefault();
+  let title=a.textContent.replace(/\s*↗\s*$/,'').trim();if(!ov.hidden&&curPost)title=DATA[curPost[0]][curPost[1]].t+': '+title;
+  openViewer(m,title,h);});
 ov.addEventListener('click',e=>{if(e.target===ov)closePost();});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePost();});
 function go(id){if(!N[id])return;for(let p=parent[id];p&&p!=='me';p=parent[p]) expanded.add(p);sel=id;if((N[id].kids||[]).length) expanded.add(id);recompute(parent[id]||'me');}
