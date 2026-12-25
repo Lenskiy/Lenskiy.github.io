@@ -12,10 +12,10 @@
 <meta property="og:description" content="Research, ventures, books, talks and teaching across signals, machine learning, markets and security.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="Artem Lensky, blog" href="/feed.xml">
 <style>
-:root{--bg:#ffffff;--ink:#111111;--mute:#666666;--line:#d6d6d6;--card:#ffffff;
+:root{--bg:#ffffff;--ink:#111111;--mute:#666666;--line:#d6d6d6;--card:#ffffff;--band:#f1f3f5;
  --news:#A2142F;--blog:#EDB120;--talks:#7E2F8E;--projects:#4DBEEE;--ventures:#D95319;--research:#0072BD;--books:#77AC30;--teaching:#77AC30;--about:#5a5a5a;--me:#111111;
  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:Charter,"Bitstream Charter","XCharter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif}
-html[data-theme=dark]{--bg:#121212;--ink:#ececec;--mute:#9a9a9a;--line:#333333;--card:#1a1a1a;
+html[data-theme=dark]{--bg:#121212;--ink:#ececec;--mute:#9a9a9a;--line:#333333;--card:#1a1a1a;--band:#1e2023;
  --news:color-mix(in srgb,#A2142F 72%,#fff);--blog:color-mix(in srgb,#EDB120 72%,#fff);--talks:color-mix(in srgb,#7E2F8E 72%,#fff);--projects:color-mix(in srgb,#4DBEEE 72%,#fff);--ventures:color-mix(in srgb,#D95319 72%,#fff);--research:color-mix(in srgb,#0072BD 72%,#fff);--books:color-mix(in srgb,#77AC30 72%,#fff);--teaching:color-mix(in srgb,#77AC30 72%,#fff);--about:color-mix(in srgb,#5a5a5a 72%,#fff);--me:#ececec}
 /* Section colours are MATLAB's lines colormap (2026-12-19). Text in a section colour is darkened towards the ink so the yellow and light blue stay readable. */
 *{--ct:color-mix(in srgb,var(--c) 68%,var(--ink))}
@@ -84,8 +84,9 @@ nav.all{position:fixed;left:16px;bottom:16px;z-index:8;padding:10px 14px;backgro
 #outline button.row.lv0{font-size:1.15rem;font-weight:700}
 #panel .foot{margin-top:auto;padding-top:16px;font-family:var(--sans);font-size:.86rem;color:var(--mute)}
 #panel .foot a{color:inherit}
-.stream{display:flex;flex-direction:column;margin-top:4px}
-.nw{display:block;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:14px 0;cursor:pointer}
+.stream{display:flex;flex-direction:column;margin:4px -14px 0}
+.nw{display:block;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:14px;cursor:pointer}
+.nw:nth-child(even){background:var(--band)}
 .nw:hover b{color:var(--ct)}
 .nw img{width:100%;max-height:260px;object-fit:cover;object-position:50% 30%;display:block;margin-bottom:9px}
 .nw.fig img{max-height:none;height:auto;object-fit:contain;background:#fff;border:1px solid var(--line);box-sizing:border-box}
