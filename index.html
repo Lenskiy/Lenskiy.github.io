@@ -13,10 +13,10 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="Artem Lensky, blog" href="/feed.xml">
 <style>
 :root{--bg:#ffffff;--ink:#111111;--mute:#666666;--line:#d6d6d6;--card:#ffffff;--band:#f1f3f5;
- --news:#A2142F;--blog:#EDB120;--talks:#7E2F8E;--projects:#4DBEEE;--ventures:#D95319;--research:#0072BD;--books:#77AC30;--teaching:#77AC30;--about:#5a5a5a;--me:#111111;
+ --news:#A2142F;--blog:#EDB120;--talks:#7E2F8E;--projects:#4DBEEE;--ventures:#D95319;--research:#0072BD;--books:#77AC30;--teaching:#77AC30;--about:#5a5a5a;--me:#111111;--ring:#555555;
  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:Charter,"Bitstream Charter","XCharter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif}
 html[data-theme=dark]{--bg:#121212;--ink:#ececec;--mute:#9a9a9a;--line:#333333;--card:#1a1a1a;--band:#1e2023;
- --news:color-mix(in srgb,#A2142F 72%,#fff);--blog:color-mix(in srgb,#EDB120 72%,#fff);--talks:color-mix(in srgb,#7E2F8E 72%,#fff);--projects:color-mix(in srgb,#4DBEEE 72%,#fff);--ventures:color-mix(in srgb,#D95319 72%,#fff);--research:color-mix(in srgb,#0072BD 72%,#fff);--books:color-mix(in srgb,#77AC30 72%,#fff);--teaching:color-mix(in srgb,#77AC30 72%,#fff);--about:color-mix(in srgb,#5a5a5a 72%,#fff);--me:#ececec}
+ --news:color-mix(in srgb,#A2142F 72%,#fff);--blog:color-mix(in srgb,#EDB120 72%,#fff);--talks:color-mix(in srgb,#7E2F8E 72%,#fff);--projects:color-mix(in srgb,#4DBEEE 72%,#fff);--ventures:color-mix(in srgb,#D95319 72%,#fff);--research:color-mix(in srgb,#0072BD 72%,#fff);--books:color-mix(in srgb,#77AC30 72%,#fff);--teaching:color-mix(in srgb,#77AC30 72%,#fff);--about:color-mix(in srgb,#5a5a5a 72%,#fff);--me:#ececec;--ring:#8a8a8a}
 /* Section colours are MATLAB's lines colormap (2026-12-19). Text in a section colour is darkened towards the ink so the yellow and light blue stay readable. */
 *{--ct:color-mix(in srgb,var(--c) 68%,var(--ink))}
 html{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
@@ -102,7 +102,7 @@ g.n{cursor:pointer}
 g.n text{fill:var(--ink);font-size:12px;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 g.n circle.b{fill:var(--c);stroke:var(--c);stroke-width:1.6}
 g.n.hollow circle.b{fill:var(--bg)}
-g.n.lv0 text{font-size:15px;font-weight:700} g.n.lv1 text{font-size:13px;font-weight:650}
+g.n.lv0 circle.b{fill:var(--ring);stroke:var(--ring)}g.n.lv0 text{font-size:15px;font-weight:700} g.n.lv1 text{font-size:13px;font-weight:650}
 g.n text.c{font-family:var(--sans);font-size:9px;fill:var(--c);stroke-width:3px}
 g.n circle.halo{fill:none;stroke:none}
 g.n.sel circle.halo{fill:var(--c);fill-opacity:.24}
